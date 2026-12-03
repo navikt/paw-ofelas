@@ -28,6 +28,7 @@ updates:
           - "@navikt/aksel-icons"
           - "@navikt/ds-css"
           - "@navikt/ds-react"
+          - "@navikt/browserslist-config-public"
       react:
         patterns:
           - "react"
