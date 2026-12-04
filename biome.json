@@ -48,7 +48,8 @@
             "!test-results",
             "!next-env.d.ts",
             "!AGENTS.md",
-            "!.github"
+            "!.github",
+            "!*.yaml"
         ]
     }
 }
