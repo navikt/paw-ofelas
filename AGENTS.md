@@ -30,8 +30,8 @@ Spørsmålsrekkefølge og utfallsregler er definert i `src/lib/veiviser/question
 | Vitest                   | 5.x (unit + Storybook) |
 | Playwright               | 1.x (e2e)              |
 | Storybook                | 10.x                   |
-| Node.js                  | 26.13.1                |
-| pnpm                     | 11.28.6                |
+| Node.js                  | 26.14.0                |
+| pnpm                     | 11.29.0                |
 
 Eksakte pakkeversjoner står i `package.json`. Node-versjonen står også i `.nvmrc`.
 
@@ -71,6 +71,8 @@ pnpm lint:fix               # Biome-sjekk med automatiske rettinger
 pnpm typecheck              # TypeScript-typesjekk
 pnpm format                 # Formater med Biome
 pnpm format:check           # Sjekk formatering uten å endre filer
+pnpm biome:format           # Formater ./src (samme som pnpm format)
+pnpm biome:migrate          # Migrer Biome-konfigurasjonen til installert versjon
 ```
 
 ## Arkitektur
@@ -107,6 +109,8 @@ Vitest har separate prosjekter for enhetstester og Storybook. `pnpm test` kjøre
 `pnpm e2e` kjører først flytstester med vanlig layout, deretter a11y-tester med `APP_ONLY_E2E=true`. Dekoratørintegrasjonen har en separat smoke-test. Hvis du gjenbruker en lokal dev-server, må den være startet med riktig `APP_ONLY_E2E`-verdi for testen du kjører.
 
 CI krever enhetstester, bygg, Storybook-tester og E2E-tester før deployment. Komponentdekning og dekoratørens smoke-test er rapporterende og ikke-blokkerende.
+
+Husky installerer git-hooks via `prepare`. `pre-commit` kjører `pnpm typecheck` og `biome check --staged`. `pre-push` kjører `pnpm test`.
 
 ## Konvensjoner
 
